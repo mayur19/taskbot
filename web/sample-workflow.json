@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "name": "sign-in-and-export",
+  "description": "Sign in, open the orders list, export each overdue order.",
+  "variables": [
+    { "name": "email", "type": "string", "input": true },
+    { "name": "password", "type": "string", "input": true },
+    { "name": "rows", "type": "table" }
+  ],
+  "targets": {
+    "email": { "version": 1, "tag": "input", "id": "email", "name": "email", "type": "email", "role": null, "classes": ["field"], "text": "", "label": "Email", "placeholder": null, "title": null, "href": null, "attrs": {}, "cssPath": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > form:nth-of-type(1) > div:nth-of-type(1) > input:nth-of-type(1)", "ancestors": [], "sameTagIndex": 0, "prevSiblingText": "Email", "nextSiblingText": null, "nearestHeading": "Welcome back", "box": null, "shapeHash": "00000000" },
+    "password": { "version": 1, "tag": "input", "id": "password", "name": "password", "type": "password", "role": null, "classes": ["field"], "text": "", "label": "Password", "placeholder": null, "title": null, "href": null, "attrs": {}, "cssPath": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > form:nth-of-type(1) > div:nth-of-type(2) > input:nth-of-type(1)", "ancestors": [], "sameTagIndex": 0, "prevSiblingText": "Password", "nextSiblingText": null, "nearestHeading": "Welcome back", "box": null, "shapeHash": "00000000" },
+    "signIn": { "version": 1, "tag": "button", "id": null, "name": null, "type": "submit", "role": null, "classes": ["btn", "primary"], "text": "Sign in", "label": null, "placeholder": null, "title": null, "href": null, "attrs": {}, "cssPath": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > form:nth-of-type(1) > button:nth-of-type(1)", "ancestors": [], "sameTagIndex": 0, "prevSiblingText": "Remember me", "nextSiblingText": "Forgot password?", "nearestHeading": "Welcome back", "box": null, "shapeHash": "00000000" },
+    "ordersTable": { "version": 1, "tag": "table", "id": null, "name": null, "type": null, "role": null, "classes": ["table"], "text": "", "label": null, "placeholder": null, "title": null, "href": null, "attrs": {}, "cssPath": "html:nth-of-type(1) > body:nth-of-type(1) > main:nth-of-type(1) > table:nth-of-type(1)", "ancestors": [], "sameTagIndex": 0, "prevSiblingText": null, "nextSiblingText": null, "nearestHeading": "Orders", "box": null, "shapeHash": "00000000" },
+    "exportRow": { "version": 1, "tag": "button", "id": null, "name": null, "type": "button", "role": null, "classes": ["btn"], "text": "Export", "label": null, "placeholder": null, "title": null, "href": null, "attrs": { "data-action": "export" }, "cssPath": "", "ancestors": [], "sameTagIndex": 0, "prevSiblingText": null, "nextSiblingText": null, "nearestHeading": "Orders", "box": null, "shapeHash": "00000000" }
+  },
+  "steps": [
+    { "kind": "open", "url": "'http://intranet.example/login'" },
+    { "kind": "type", "at": { "target": "email" }, "text": "email" },
+    { "kind": "type", "at": { "target": "password" }, "text": "password" },
+    { "kind": "click", "at": { "target": "signIn" } },
+    { "kind": "open", "url": "'http://intranet.example/orders?status=overdue'" },
+    { "kind": "extract", "at": { "target": "ordersTable" }, "into": "rows", "what": "table" },
+    {
+      "kind": "forEach", "items": "rows", "as": "row", "maxIterations": 500,
+      "body": [
+        { "kind": "click", "at": { "target": "exportRow" } },
+        { "kind": "screenshot", "name": "'export-' + row.Name" }
+      ]
+    }
+  ]
+}

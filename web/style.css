@@ -1,0 +1,12 @@
+:root { --fg: #1d232b; --muted: #6b7380; --line: #dde1e6; --accent: #2f6fd6; font-family: system-ui, sans-serif; color: var(--fg); }
+body { margin: 0; }
+.top { display: flex; gap: 24px; align-items: center; padding: 10px 18px; border-bottom: 1px solid var(--line); }
+.top nav a { margin-right: 14px; color: var(--muted); text-decoration: none; }
+.top nav a.on { color: var(--accent); }
+#health { margin-left: auto; color: var(--muted); font-size: 13px; }
+main { display: grid; grid-template-columns: 300px 1fr; min-height: calc(100vh - 45px); }
+#steps { border-right: 1px solid var(--line); padding: 0 16px; }
+#step-list li { padding: 4px 0; font-size: 14px; }
+#step-list code { color: var(--muted); }
+#canvas { padding: 24px; }
+.note { max-width: 560px; color: var(--muted); }

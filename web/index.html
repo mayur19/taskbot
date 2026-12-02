@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taskbot</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="top">
+    <strong>Taskbot</strong>
+    <nav>
+      <a href="#editor" class="on">Workflows</a>
+      <a href="#runs">Runs</a>
+      <a href="#queue">Queue</a>
+      <a href="#robots">Robots</a>
+    </nav>
+    <span id="health">checking server...</span>
+  </header>
+  <main>
+    <aside id="steps"><h2>Steps</h2><ol id="step-list"></ol></aside>
+    <section id="canvas">
+      <p class="note">The visual editor is not built yet. This shell lists the steps of the sample workflow so the server, build and API wiring can be checked end to end.</p>
+    </section>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
