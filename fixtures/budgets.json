@@ -1,0 +1,27 @@
+{
+  "machine": "4 cores, 16 GB, no GPU",
+  "accuracy": {
+    "pagesPerSecondPerCore": 1500,
+    "fullRunPages": 1000000,
+    "fullRunMaxMinutes": 6,
+    "minCorrect": 0.95,
+    "maxWrong": 0.01
+  },
+  "matcher": {
+    "p50MicrosPerMatch": 400,
+    "p99MicrosPerMatch": 4000,
+    "maxCandidatesScored": 2000
+  },
+  "queue": {
+    "jobs": 1000000,
+    "robots": 100,
+    "enqueuePerSecond": 20000,
+    "leaseCompletePerSecond": 5000,
+    "recoveryMaxSeconds": 10
+  },
+  "robots": {
+    "contexts": 100,
+    "maxRssMegabytes": 12000,
+    "stepsPerSecondAggregate": 400
+  }
+}
