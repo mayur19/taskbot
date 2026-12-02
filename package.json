@@ -1,0 +1,29 @@
+{
+  "name": "taskbot",
+  "version": "0.1.0",
+  "description": "Record browser work once, replay it reliably: workflow automation with a selector engine that survives page changes.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p web/tsconfig.json",
+    "test": "npm run build && node --test \"dist/tests/*.test.js\"",
+    "gen": "node dist/src/gen/cli.js",
+    "accuracy": "node dist/src/accuracy/cli.js",
+    "accuracy:quick": "node dist/src/accuracy/cli.js --pages 2000 --seed 7",
+    "accuracy:full": "node dist/src/accuracy/cli.js --pages 1000000 --seed 1 --workers 4",
+    "crash": "node dist/src/crash/cli.js",
+    "serve": "node dist/src/server/main.js",
+    "clean": "rm -rf dist"
+  },
+  "dependencies": {
+    "playwright": "^1.45.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
